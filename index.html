@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090d14"><title>LIFE RPG V12.2.1 — Awakening Experience</title>
+<meta name="theme-color" content="#090d14"><title>LIFE RPG V12.2.4 — Mobile Top Navigation</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
 :root{--bg:#090d14;--panel:#111925;--panel2:#172232;--line:#27374a;--text:#edf3fa;--muted:#8d9caf;--purple:#aa96ff;--cyan:#73d9df;--green:#a9df91;--gold:#f1c477;--pink:#ed9fc4;--red:#f08c91;--shadow:0 18px 55px #0005}
@@ -183,7 +183,7 @@ input:focus,select:focus,textarea:focus{border-color:#4bdcff;box-shadow:0 0 0 3p
 .wheel-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.tl-svg{width:100%;height:auto}.legend-dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
 @media(max-width:650px){.wheel-grid{grid-template-columns:1fr}}
 
-/* LIFE RPG V12.2.1 — Awakening Experience */
+/* LIFE RPG V12.2.4 — Mobile Top Navigation */
 .v11-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}
 .v11-stat{padding:13px;border:1px solid #34445b;border-radius:12px;background:linear-gradient(145deg,#172438,#101824);min-width:0}
 .v11-stat small{display:block;color:#8d9caf;font:8px 'DM Mono';letter-spacing:.08em}
@@ -565,7 +565,7 @@ input,select,textarea{font-size:13px;font-weight:650;padding:11px 12px}
 </section>
 
 </main></div><div class="v10-modal" id="v10Quick"><div><h3>＋ QUICK LOG</h3><p class="v10-muted">Ghi nhận nhanh một phiên thực hành. Mặc định 20 phút, tiêu chuẩn hoàn thành cơ bản.</p><label>KỸ NĂNG</label><select id="v10QuickSkill"></select><label>BÀI TẬP</label><select id="v10QuickExercise"></select><label>THỜI LƯỢNG (PHÚT)</label><input id="v10QuickMinutes" type="number" min="1" max="300" value="20"><div class="v10-row"><button class="btn" onclick="v10CloseQuick()">Hủy</button><button class="btn primary" onclick="v10SubmitQuick()">Lưu phiên</button></div><button class="btn ghost" onclick="v10CloseQuick();document.querySelector('[data-page=practice]').click()">Mở form đầy đủ →</button></div></div>
-<button class="v10-fab" title="Quick Log" onclick="v10OpenQuick()">＋</button><div class="footer">LIFE RPG V12.2.1 · STREAMLINED PRACTICE · REAL-WORLD PROGRESS · SKILL WORKSHOP · HYBRID PATH · PRACTICE IN REAL LIFE, PROGRESS IN GAME</div></div>
+<button class="v10-fab" title="Quick Log" onclick="v10OpenQuick()">＋</button><div class="footer">LIFE RPG V12.2.3 · MOBILE FIX · STREAMLINED PRACTICE · REAL-WORLD PROGRESS · SKILL WORKSHOP · HYBRID PATH · PRACTICE IN REAL LIFE, PROGRESS IN GAME</div></div>
 <div class="modalback" id="modal"><div class="modal"><h3 id="modalTitle">Details</h3><p id="modalDesc"></p><div id="modalContent"></div><div class="modalactions"><button class="btn" id="modalClose">Close</button><button class="btn primary" id="modalAction">Confirm</button></div></div></div><div class="toast" id="toast"></div>
 <script>
 const KEY='life-rpg-v3',OLD='life-rpg-v1';
@@ -1013,10 +1013,10 @@ function exportWeekCard(){const cv=document.createElement('canvas');cv.width=108
 var _ft={t:null,end:0,start:0,len:25,remaining:25*60000,elapsed:0,running:false,completed:false};
 function ftFmt(ms){ms=Math.max(0,ms);const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 function ftPaint(){const clock=document.getElementById('focusClock');if(clock)clock.textContent=ftFmt(_ft.remaining);const start=document.getElementById('focusStart');if(start)start.textContent=_ft.running?'Đang chạy…':(_ft.elapsed>0?'Tiếp tục':'Bắt đầu');const pause=document.getElementById('focusStop');if(pause){pause.disabled=!_ft.running;pause.textContent='Tạm dừng'} }
-function ftTick(){_ft.remaining=Math.max(0,_ft.end-Date.now());_ft.elapsed=_ft.len*60000-_ft.remaining;ftPaint();if(_ft.remaining<=0){clearInterval(_ft.t);_ft.t=null;_ft.running=false;_ft.completed=true;ftPaint();systemTone(true);ftRecord(true);document.getElementById('focusInfo').textContent='Đã hoàn thành phiên tập trung.';document.title='LIFE RPG V12.2.1 — Awakening Experience'}}
+function ftTick(){_ft.remaining=Math.max(0,_ft.end-Date.now());_ft.elapsed=_ft.len*60000-_ft.remaining;ftPaint();if(_ft.remaining<=0){clearInterval(_ft.t);_ft.t=null;_ft.running=false;_ft.completed=true;ftPaint();systemTone(true);ftRecord(true);document.getElementById('focusInfo').textContent='Đã hoàn thành phiên tập trung.';document.title='LIFE RPG V12.2.4 — Mobile Top Navigation'}}
 function ftRecord(auto){const mins=Math.max(1,Math.min(300,Math.round(_ft.elapsed/60000)));if(_ft.elapsed>=15000){document.getElementById('minutes').value=mins;updateExercises();document.getElementById('focusInfo').textContent='Đã điền '+mins+' phút vào form luyện tập.';toast('⏱ Đã ghi '+mins+' phút vào form luyện tập')}else if(!auto){document.getElementById('focusInfo').textContent='Phiên quá ngắn để ghi vào form.'}}
-function ftPause(){if(!_ft.running)return;_ft.remaining=Math.max(0,_ft.end-Date.now());_ft.elapsed=_ft.len*60000-_ft.remaining;clearInterval(_ft.t);_ft.t=null;_ft.running=false;document.title='LIFE RPG V12.2.1 — Awakening Experience';ftPaint();document.getElementById('focusInfo').textContent='Đã tạm dừng · còn '+ftFmt(_ft.remaining)+'. Bấm Tiếp tục để chạy tiếp.'}
-function ftReset(){clearInterval(_ft.t);_ft.t=null;_ft.running=false;_ft.completed=false;_ft.len=Number(document.getElementById('focusLen').value)||25;_ft.remaining=_ft.len*60000;_ft.elapsed=0;_ft.end=0;document.title='LIFE RPG V12.2.1 — Awakening Experience';ftPaint();document.getElementById('focusInfo').textContent='Đồng hồ đã được đặt lại. Chưa có thời gian nào được ghi vào form.'}
+function ftPause(){if(!_ft.running)return;_ft.remaining=Math.max(0,_ft.end-Date.now());_ft.elapsed=_ft.len*60000-_ft.remaining;clearInterval(_ft.t);_ft.t=null;_ft.running=false;document.title='LIFE RPG V12.2.4 — Mobile Top Navigation';ftPaint();document.getElementById('focusInfo').textContent='Đã tạm dừng · còn '+ftFmt(_ft.remaining)+'. Bấm Tiếp tục để chạy tiếp.'}
+function ftReset(){clearInterval(_ft.t);_ft.t=null;_ft.running=false;_ft.completed=false;_ft.len=Number(document.getElementById('focusLen').value)||25;_ft.remaining=_ft.len*60000;_ft.elapsed=0;_ft.end=0;document.title='LIFE RPG V12.2.4 — Mobile Top Navigation';ftPaint();document.getElementById('focusInfo').textContent='Đồng hồ đã được đặt lại. Chưa có thời gian nào được ghi vào form.'}
 function ftFinish(){if(_ft.running){_ft.remaining=Math.max(0,_ft.end-Date.now());_ft.elapsed=_ft.len*60000-_ft.remaining;clearInterval(_ft.t);_ft.t=null;_ft.running=false}ftRecord(false);ftReset()}
 document.getElementById('focusLen').addEventListener('change',()=>{if(!_ft.running&&_ft.elapsed===0)ftReset()});
 document.getElementById('focusStart').onclick=()=>{if(_ft.running||_ft.completed)return;if(_ft.elapsed===0&&_ft.remaining<=0)ftReset();_ft.len=_ft.elapsed===0?Number(document.getElementById('focusLen').value):_ft.len;_ft.end=Date.now()+_ft.remaining;_ft.start=Date.now();_ft.running=true;document.getElementById('focusInfo').textContent='Đang tập trung... có thể tạm dừng bất cứ lúc nào.';ftPaint();_ft.t=setInterval(ftTick,250)};
@@ -1236,7 +1236,7 @@ function moodRiskV10(){let all=(V.moods||[]).filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.
 (function(){
  const mins=document.getElementById('minutes');if(mins){mins.addEventListener('input',()=>{try{updateExercises()}catch(e){}});mins.addEventListener('change',()=>{try{updateExercises()}catch(e){}})}
  const form=document.getElementById('practiceForm');if(form){['completion','quality','practiceDate'].forEach(id=>document.getElementById(id)?.addEventListener('change',()=>{try{updateExercises()}catch(e){}}))}
- document.title='LIFE RPG V12.2.1 — Awakening Experience';
+ document.title='LIFE RPG V12.2.4 — Mobile Top Navigation';
 })();
 </script>
 
@@ -1334,5 +1334,109 @@ function celebrate(type,title,sub,icon){
  },true);
 })();
 </script>
+
+
+<style>
+/* V12.2.3 — robust compact navigation for iPhone file previews and narrow viewports.
+   Some iOS in-app/file previews report a wider CSS viewport than the physical screen.
+   Apply the mobile navigation treatment through 1050px, not only 700px. */
+@media (max-width: 1050px) {
+  html, body { max-width:100%; overflow-x:hidden!important; }
+  .shell { width:100%; max-width:100%; padding:8px 10px calc(76px + env(safe-area-inset-bottom)); overflow-x:clip; }
+  .layout { display:block!important; width:100%; min-width:0; }
+  .sidebar {
+    position:relative!important; top:auto!important; z-index:40;
+    display:block!important; width:100%!important; min-width:0!important;
+    height:auto!important; max-height:none!important; margin:0 0 12px!important;
+    padding:7px!important; overflow:hidden!important;
+    border:1px solid #343d78; border-radius:13px;
+    background:rgba(8,13,30,.97)!important; box-shadow:0 8px 22px #0008;
+  }
+  .side-insignia, .nav-label, .side-principle, .sidebox { display:none!important; }
+  .v12-primary-nav {
+    display:flex!important; flex-flow:row nowrap!important; align-items:center!important;
+    gap:6px!important; width:100%!important; padding:0!important; margin:0!important;
+    overflow-x:auto!important; overflow-y:hidden!important;
+    overscroll-behavior-x:contain; scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  .v12-primary-nav::-webkit-scrollbar { display:none!important; }
+  .v12-primary-nav .nav {
+    display:flex!important; flex:0 0 auto!important; width:auto!important;
+    min-width:max-content!important; min-height:42px!important;
+    justify-content:center!important; align-items:center!important;
+    gap:6px!important; padding:9px 11px!important;
+    white-space:nowrap!important; border:1px solid #2c3856!important;
+    border-radius:10px!important; font-size:12px!important;
+  }
+  .v12-primary-nav .nav i { width:auto!important; font-size:14px!important; }
+  .v12-primary-nav .nav span { flex:0 0 auto!important; }
+  .v12-primary-nav .nav small { display:none!important; }
+  .main, .page, .card, .panel, .formcard { min-width:0!important; max-width:100%!important; }
+  .page { overflow-wrap:anywhere; }
+  .hero, .twocol, .journalgrid, .questgrid, .v12-home-grid,
+  .daily-control-grid, .v121-monthly-grid { grid-template-columns:minmax(0,1fr)!important; }
+  .formgrid { grid-template-columns:minmax(0,1fr)!important; gap:10px!important; }
+  .formgrid .field:first-child { grid-column:auto!important; }
+  .field, .field.full { grid-column:1/-1!important; width:100%!important; }
+  input, select, textarea { box-sizing:border-box; width:100%!important; max-width:100%!important; min-height:44px; font-size:16px!important; }
+  .formcard { padding:13px!important; }
+  .formfoot { display:flex!important; flex-direction:column!important; align-items:stretch!important; gap:10px!important; }
+  .formfoot .hint, .formfoot .btn { width:100%!important; }
+  .formfoot .btn { min-height:48px!important; white-space:normal!important; }
+  .v12-subnav { display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:7px!important; }
+  .v12-subnav button { min-height:42px!important; font-size:12px!important; }
+  #focusPanel { padding:13px!important; }
+  #focusPanel > div:nth-child(2) { display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:8px!important; }
+  #focusClock { grid-column:1/-1!important; display:block!important; text-align:center!important; font-size:42px!important; line-height:1.2!important; }
+  #focusLen, #focusPanel button { width:100%!important; min-height:46px!important; }
+  #focusInfo { grid-column:1/-1!important; display:block!important; }
+  .head { display:block!important; }
+  .head h1 { font-size:25px!important; }
+  .head p { font-size:14px!important; line-height:1.55!important; }
+  .v10-fab { width:48px!important; height:48px!important; right:12px!important; bottom:calc(12px + env(safe-area-inset-bottom))!important; z-index:25!important; font-size:24px!important; }
+}
+</style>
+
+
+<style id="v1224-mobile-top-navigation">
+/* Mobile: compact horizontal primary navigation directly beneath the LIFE RPG header */
+@media (max-width: 1050px) {
+  .layout { display:block!important; }
+  .sidebar {
+    position:sticky!important; top:0!important; z-index:100!important;
+    display:block!important; width:100%!important; height:auto!important;
+    max-height:none!important; min-width:0!important;
+    margin:0 0 12px!important; padding:6px!important;
+    overflow:hidden!important; border-radius:0 0 13px 13px!important;
+    background:rgba(7,11,25,.96)!important;
+    -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+    box-shadow:0 8px 20px rgba(0,0,0,.3)!important;
+  }
+  .side-insignia,.sidebar>.nav-label,.side-principle,.sidebox {display:none!important}
+  .v12-primary-nav {
+    display:flex!important; flex-direction:row!important; flex-wrap:nowrap!important;
+    align-items:stretch!important; justify-content:flex-start!important;
+    gap:6px!important; width:100%!important; min-width:0!important;
+    padding:0!important; margin:0!important;
+    overflow-x:auto!important; overflow-y:hidden!important;
+    -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain;
+    scrollbar-width:none!important;
+  }
+  .v12-primary-nav::-webkit-scrollbar {display:none!important}
+  .v12-primary-nav>.nav {
+    display:flex!important; flex:0 0 auto!important; width:auto!important;
+    min-width:max-content!important; max-width:none!important;
+    min-height:44px!important; padding:9px 13px!important;
+    margin:0!important; align-items:center!important; justify-content:center!important;
+    gap:7px!important; border-radius:11px!important;
+    white-space:nowrap!important; font-size:13px!important;
+    transform:none!important;
+  }
+  .v12-primary-nav>.nav i {display:inline-block!important; flex:0 0 auto!important}
+  .v12-primary-nav>.nav span {flex:0 0 auto!important}
+  .v12-primary-nav>.nav small {display:none!important}
+}
+</style>
 
 </body></html>
