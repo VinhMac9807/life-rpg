@@ -1,0 +1,12 @@
+{
+  "name": "LIFE RPG",
+  "short_name": "LIFE RPG",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#100821",
+  "theme_color": "#100821",
+  "icons": [
+    { "src": "./icon-512.png?v=3", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
