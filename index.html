@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090d14"><title>LIFE RPG V15.1 — The Awakening World</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d14"><title>LIFE RPG V16 — Lean Awakening</title>
 
 
 
@@ -652,20 +652,166 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.v14-sheet,.v14-sheet-bg{transition:none!important}}
 </style>
 
+
+<style id="v16-lean-awakening">
+:root{--v16-ink:#080d15;--v16-surface:#101a27;--v16-line:#34465c;--v16-accent:#b59bff;--v16-cyan:#70dce0}
+.v16-desktop-nav{display:grid;gap:7px;margin:12px 0}
+.v16-desktop-nav .v16-module-link{min-height:48px;padding:11px 12px;display:flex;align-items:center;gap:11px;border:1px solid transparent;border-radius:11px;background:transparent;text-align:left}
+.v16-desktop-nav .v16-module-link i{width:24px;font-style:normal;font-size:18px;color:var(--v16-cyan)}
+.v16-desktop-nav .v16-module-link span{flex:1;font:800 12px 'DM Mono',monospace;letter-spacing:.12em}
+.v16-desktop-nav .v16-module-link small{font:11px 'DM Mono';color:#71829a}
+.v16-desktop-nav .v16-module-link.active{background:linear-gradient(100deg,#8e7bea30,#69d5d51a);border-color:#7778ad;color:#fff}
+.sidebar>.nav-label,.sidebar>.system-label,.sidebar>.side-principle{display:none!important}
+.v16-profile-btn{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border:1px solid #46536b;border-radius:9px;background:#172438;color:#d8d2ff;font:700 10px 'DM Mono';letter-spacing:.08em}
+.v16-profile-btn:hover{border-color:var(--v16-accent);background:#202b44}
+@media(max-width:800px){.v16-profile-btn:before{content:'◉';font-size:17px;line-height:1}}
+.v16-subnav{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 15px;padding:8px;border:1px solid #2e4056;border-radius:12px;background:#0d1622}
+.v16-subnav-label{padding:0 8px;color:#7f91a8;font:10px 'DM Mono';letter-spacing:.16em}
+.v16-subnav button{min-height:38px;padding:8px 12px;border:1px solid transparent;border-radius:8px;background:transparent;color:#aab8ca;font:700 11px Manrope,system-ui,sans-serif}
+.v16-subnav button:hover{border-color:#4d5d78;color:#fff}
+.v16-subnav button.active{background:#292545;border-color:#8174be;color:#eee8ff}
+.v16-insights-panel{display:grid;gap:12px;margin-top:18px}
+.v16-insights-title{display:flex;align-items:center;gap:10px;margin:18px 0 8px}
+.v16-insights-title b{font:700 11px 'DM Mono';letter-spacing:.16em;color:#9eacbf}
+.v16-insights-title:after{content:"";height:1px;flex:1;background:#2c3e53}
+.v16-sheet-profile{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:10px 4px 14px;border-bottom:1px solid #2d4057}
+.v16-sheet-mark{width:40px;height:40px;display:grid;place-items:center;border:1px solid #8174be;border-radius:12px;background:#292545;color:#d8ceff;font-size:22px}
+.v16-sheet-profile b,.v16-sheet-profile small{display:block}.v16-sheet-profile b{font:700 11px 'DM Mono';letter-spacing:.14em}.v16-sheet-profile small{margin-top:3px;color:#91a2b7;font-size:11px}
+.v16-legacy-nav{display:none!important}
+#commitmentBetSection{display:none!important}
+#page-home .v10Systems{display:none!important}
+#page-home details.v12-intelligence{display:none!important}
+#page-home details.v14-more>summary{list-style:none}
+#page-home details.v14-more>summary::-webkit-details-marker{display:none}
+#page-home details.v14-more>summary:after{content:"＋";margin-left:auto;color:var(--v16-cyan)}
+#page-home details.v14-more[open]>summary:after{content:"−"}
+.v12-subnav{display:none!important}
+@media(min-width:801px){
+ .v16-tabbar{display:none!important}
+ .v16-subnav{position:sticky;top:72px;z-index:15;backdrop-filter:blur(12px);background:#0d1622ed}
+}
+@media(max-width:800px){
+ .v16-desktop-nav{display:none!important}
+ .v16-profile-btn{width:36px;justify-content:center;padding:0;font-size:0}
+ .v16-profile-btn span{display:none}
+ .v16-subnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:6px;margin-bottom:12px}
+ .v16-subnav-label{grid-column:1/-1;padding:2px 4px 4px}
+ .v16-subnav button{min-width:0;min-height:42px;padding:7px 4px;font-size:10px;white-space:normal}
+ .v16-insights-title{margin-top:14px}
+ .v16-sheet{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:390px){.v16-subnav button{font-size:9px}.v16-profile-btn{min-width:34px}}
+</style>
+
+
+<style id="v16-module-refinements">
+.v16-disclosure{margin:14px 0;border:1px solid #33465d;border-radius:13px;background:#0d1622;overflow:hidden}
+.v16-disclosure>summary{display:flex;align-items:center;gap:10px;min-height:50px;padding:12px 14px;cursor:pointer;list-style:none;color:#dbe4f1;font:700 11px 'DM Mono';letter-spacing:.1em}
+.v16-disclosure>summary::-webkit-details-marker{display:none}
+.v16-disclosure>summary:after{content:"＋";margin-left:auto;color:var(--v16-cyan)}
+.v16-disclosure[open]>summary:after{content:"−"}
+.v16-disclosure-body{display:grid;gap:10px;padding:0 12px 12px}
+.v16-skill-toggle{display:flex;align-items:center;gap:7px;margin:0 0 10px;padding:6px;border:1px solid #304259;border-radius:11px;background:#0c1521}
+.v16-skill-toggle button{flex:1;min-height:40px;border:1px solid transparent;border-radius:8px;background:transparent;color:#91a2b7;font:700 11px 'DM Mono'}
+.v16-skill-toggle button.active{background:#292545;border-color:#8174be;color:#eee8ff}
+#page-atlas.v16-skill-tree-mode #skillSearch,#page-atlas.v16-skill-tree-mode #skillStatusFilter,#page-atlas.v16-skill-tree-mode #filters,#page-atlas.v16-skill-tree-mode #skillGrid,#page-atlas.v16-skill-tree-mode #skillGrid+div{display:none!important}
+#page-atlas.v16-skill-list-mode .v13-skilltree-panel{display:none!important}
+#page-atlas.v16-skill-list-mode #skillSearch{display:block!important}
+#page-atlas.v16-skill-list-mode #skillStatusFilter{display:block!important}
+#page-atlas.v16-skill-list-mode #filters,#page-atlas.v16-skill-list-mode #skillGrid{display:flex!important}
+#page-atlas.v16-skill-list-mode #skillGrid{display:grid!important}
+.v16-transaction-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.v16-journal-form{display:grid;gap:9px;margin:10px 0 14px}
+.v16-journal-form input,.v16-journal-form textarea{width:100%;min-height:44px}
+.v16-journal-entry{padding:12px;border:1px solid #33465d;border-radius:11px;background:#121d2b;margin:8px 0}
+.v16-journal-entry small{display:block;color:#8fa0b5;font:11px 'DM Mono';margin:3px 0 7px}
+.v16-journal-entry p{margin:0;color:#d1dbe8;white-space:pre-wrap;font-size:13px}
+.v16-activity-history{display:grid;gap:10px}
+.v16-activity-history .card{min-width:0}
+@media(max-width:700px){.v16-transaction-grid{grid-template-columns:1fr}}
+</style>
+
+<style id="v17-mobile-fix">
+@media(max-width:800px){
+ html,body{overflow-x:hidden!important;max-width:100vw}
+ main *,.page *{min-width:0}
+ .shell,.main,.page,.card,.panel,.formcard,.head,.head>div,.awakening-head,.awakening-head>div{max-width:100%;min-width:0}
+ /* HEADER: logo + streak + profile + sound, một hàng gọn */
+ header{display:flex!important;align-items:center;gap:6px!important;padding:6px 8px!important;padding-top:calc(6px + env(safe-area-inset-top,0px))!important}
+ .brand{flex:1 1 auto;min-width:0;overflow:hidden}
+ .brand>div:last-child{min-width:0}
+ .brand b{font-size:13px!important;white-space:nowrap}
+ .brand small{display:none!important}
+ .topright{flex:none!important;display:flex!important;align-items:center;gap:5px!important;margin-left:auto}
+ .topright .rank-chip{display:none!important}
+ .topright #streakChip{display:inline-flex!important;align-items:center;gap:3px;height:36px;padding:0 9px!important;font-size:12px!important;font-weight:800;white-space:nowrap;border-radius:10px;color:#ffc27a;background:#2a1d12;border:1px solid #7a5a33;letter-spacing:0}
+ .topright .saved,.topright #today{display:none!important}
+ .v16-profile-btn,.sound-toggle{width:36px!important;height:36px!important;min-height:36px;flex:none}
+ /* NGÀY THÁNG: không tràn */
+ .awakening-head{display:block!important}
+ .system-live{display:flex!important;flex-wrap:wrap;gap:4px 8px;align-items:center;max-width:100%;margin-top:8px;font-size:11px!important;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+ #todayHome{display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+ .head{display:flex!important;flex-wrap:wrap;gap:8px;align-items:flex-start}
+ .head>div:first-child{flex:1 1 100%}
+ .head .btn,.head .micro{flex:0 0 auto;max-width:100%}
+ .micro,.kicker,.hint,small{overflow-wrap:anywhere;word-break:break-word}
+ input[type=date],input[type=month],input[type=time],input[type=datetime-local]{
+  -webkit-appearance:none;appearance:none;display:block;box-sizing:border-box;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  height:46px;padding:0 12px;text-align:left;line-height:46px;overflow:hidden;font-size:16px!important}
+ input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0;margin:0;padding:0}
+ input[type=date]::-webkit-datetime-edit{padding:0;max-width:100%}
+ input[type=date]::-webkit-calendar-picker-indicator{margin:0;padding:0 0 0 6px}
+ .field,.formgrid,.formrow,.v10-row,.filters,.date-range,.calendar-range{max-width:100%}
+ .v10-row{flex-wrap:wrap}.v10-row>*{flex:1 1 140px;min-width:0}
+ .v10-row input[type=date]{flex:1 1 100%}
+ .filters{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ .filters::-webkit-scrollbar{display:none}
+ /* Lịch */
+ .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;width:100%}
+ .calendar-day{min-height:40px;padding:2px;font-size:12px;overflow:hidden}
+ /* Vùng chạm */
+ .btn,button.chip,.chip,.v16-subnav button,.v14-tab{min-height:44px}
+ .v14-tab{padding-bottom:2px}
+ .shell{padding-bottom:calc(var(--v15-nav-h,66px) + 40px + env(safe-area-inset-bottom,0px))!important}
+ .v14-tabbar{padding-left:max(5px,env(safe-area-inset-left,0px));padding-right:max(5px,env(safe-area-inset-right,0px))}
+ .v15-quick-fab{right:max(14px,env(safe-area-inset-right,0px))}
+ table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ img,svg,canvas,video{max-width:100%}
+ pre,code{white-space:pre-wrap;overflow-wrap:anywhere}
+}
+@media(max-width:360px){.brand b{font-size:12px!important;letter-spacing:.08em}.topright #streakChip{padding:0 7px!important;font-size:11px!important}.mark{width:32px!important;height:32px!important}}
+</style>
+<style id="v17-dedupe">#questPanel{display:none!important}.daily-control-grid:has(#questPanel){grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:700px){.daily-control-grid:has(#questPanel){grid-template-columns:1fr}}</style><style id="v17-cleanup">
+#soundToggle,.sound-toggle,.v14-lite-card{display:none!important}
+input[type=checkbox],input[type=radio]{width:20px!important;min-width:20px!important;height:20px!important;min-height:20px!important;flex:none;padding:0}
+.v14-switch{display:flex;align-items:center;gap:10px}
+</style><style id="v17-settings-btn">#page-review{display:none!important}@media(max-width:800px){.v16-profile-btn:before{content:"⚙"!important;font-size:19px!important}.topright #v16ProfileBtn{display:flex!important}}</style>
+<style id="stats-css">
+.st-tabs{display:flex;gap:6px;margin-bottom:10px}.st-tabs .chip{flex:1;text-align:center;padding:9px 6px;font-size:13px}
+.st-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.st-nav b{font-size:14px;text-align:center;flex:1}.st-nav .btn{min-width:40px}
+.st-delta{display:block;font-size:11px;margin-top:2px;font-family:'DM Mono',monospace}.st-up{color:#7fe3a1}.st-down{color:#ff9d8a}.st-flat{color:#9ba8ce}
+.st-bars{display:flex;align-items:flex-end;gap:3px;height:130px;margin-top:6px}.st-bar{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.st-bar i{display:block;width:100%;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#a98bff,#4ce1ff);min-height:2px}.st-bar i.zero{background:#222b55}
+.st-bar em{font-style:normal;font-size:9px;color:#8c98c1;margin-top:4px;height:12px;white-space:nowrap}.st-bar span{font-size:9px;color:#c8d0ee;height:12px}
+.st-note{display:flex;gap:10px;padding:11px 12px;border-radius:10px;border:1px solid #344466;background:#111a30;margin:8px 0;font-size:13px;line-height:1.55}
+.st-note>i{font-style:normal;font-size:18px;line-height:1.3}.st-note.good{border-color:#2f7a55;background:#0f2220}.st-note.warn{border-color:#8a6a2e;background:#241d10}.st-note.bad{border-color:#8a3e3e;background:#241214}
+.st-note b{display:block;margin-bottom:2px}.st-row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:7px 0;border-bottom:1px solid #1f2a4d;font-size:13px}.st-row:last-child{border:0}.st-row small{color:#8c98c1}
+.st-empty{padding:18px;text-align:center;color:#8c98c1;font-size:13px}
+</style>
 </head>
 <body>
 <div class="shell">
-<header><div class="brand"><div class="mark">✦</div><div><b>LIFE RPG</b><small>SYSTEM AWAKENING · PERSONAL GROWTH PROTOCOL</small></div></div><div class="system-motto">“DISCIPLINE IS THE ONLY REAL MAGIC.”</div><div class="topright"><span class="rank-chip">✧ HUNTER SYSTEM</span><span class="rank-chip" id="streakChip">🔥 0 NGÀY</span><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" title="Bật/tắt âm thanh">♫</button><span class="saved">● LOCAL SAVE</span><span id="today"></span></div></header>
+<header><div class="brand"><div class="mark">✦</div><div><b>LIFE RPG</b><small>V17 · MOBILE</small></div></div><div class="system-motto">“DISCIPLINE IS THE ONLY REAL MAGIC.”</div><div class="topright"><button class="v16-profile-btn" id="v16ProfileBtn" type="button" onclick="go('economy')" aria-label="Mở Profile và System Settings">⚙ <span>SETTINGS</span></button><span class="rank-chip">✧ HUNTER SYSTEM</span><span class="rank-chip" id="streakChip">🔥 0 NGÀY</span><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" title="Bật/tắt âm thanh">♫</button><span class="saved">● LOCAL SAVE</span><span id="today"></span></div></header>
 <div class="layout">
 <aside class="sidebar">
 <div class="side-insignia"><div class="sigil">✧</div><b>PLAYER MENU</b><small>AWAKENING PROTOCOL</small></div><div class="nav-label">CORE SYSTEMS</div>
-<nav class="v12-primary-nav" aria-label="Điều hướng chính">
- <button class="nav active" data-page="home"><i>◈</i><span>Tổng quan</span><small>01</small></button>
- <button class="nav" data-page="goals"><i>◎</i><span>Mục tiêu</span><small>02</small></button>
- <button class="nav" data-page="practice"><i>✧</i><span>Kỹ năng &amp; luyện tập</span><small>03</small></button>
- <button class="nav" data-page="analytics"><i>▥</i><span>Tiến trình</span><small>04</small></button>
- <button class="nav" data-page="rewards"><i>◇</i><span>Phần thưởng</span><small>05</small></button>
- <button class="nav" data-page="economy"><i>⚙</i><span>Cài đặt</span><small>06</small></button>
+<nav aria-label="LIFE RPG modules" class="v16-desktop-nav">
+  <button class="v16-module-link active" data-page="home"><i>◈</i><span>HOME</span><small>01</small></button>
+  <button class="v16-module-link" data-page="goals"><i>◎</i><span>PLANNER</span><small>02</small></button>
+  <button class="v16-module-link" data-page="atlas"><i>✧</i><span>TRAINING</span><small>03</small></button>
+  <button class="v16-module-link" data-page="rewards"><i>◇</i><span>REWARDS</span><small>04</small></button>
+  <button class="v16-module-link" data-page="analytics"><i>▥</i><span>PROGRESS</span><small>05</small></button>
 </nav>
 <div class="nav-label system-label">PLAYER PRINCIPLE</div>
 <div class="side-principle">Tập trung vào năng lực thật, hành động có chủ đích và tiến bộ bền vững. XP chỉ là phản hồi, không phải đích đến.</div>
@@ -675,7 +821,7 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
 <section class="page active" id="page-home">
 <div class="awakening-head"><div><div class="kicker">SYSTEM MESSAGE // PLAYER CONNECTED</div><h1>WELCOME BACK, PLAYER.</h1><p>Hệ thống đã sẵn sàng. Mỗi hành động là một bước tiến hóa.</p></div><div class="system-live"><i></i> SYSTEM ONLINE <span id="todayHome"></span></div></div>
 <div class="v13-command card panel" id="v13CommandCenter">
- <div class="v13-section-head"><div><div class="kicker">COMMAND CENTER / TODAY</div><h2>Hôm nay của m.</h2><p>Chọn ít việc quan trọng, làm đến nơi.</p></div><span class="v13-live">● LIVE PLAN</span></div>
+ <div class="v13-section-head"><div><div class="kicker">COMMAND CENTER / TODAY</div><h2>📜 Nhiệm vụ</h2><p>Chọn ít việc quan trọng, làm đến nơi.</p></div><span class="v13-live">● LIVE PLAN</span></div>
  <div class="v13-command-grid">
   <div class="v13-focus-block"><div class="v13-mini-label">TOP ACTIONS · TỐI ĐA 3</div><div id="v13TopActions"></div></div>
   <div class="v13-focus-block"><div class="v13-mini-label">DAILY QUESTS</div><div id="v13DailyQuestBoard"></div></div>
@@ -683,6 +829,7 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
  </div>
  <div class="v13-command-foot"><div id="v13GoalPulse"></div><button class="btn primary" onclick="go('practice')">Bắt đầu luyện tập →</button></div>
 </div>
+<div class="v17-attrs" style="margin:14px 0"><div class="stitle"><h3>◈ Core attributes</h3><span>6 NĂNG LỰC NỀN TẢNG</span></div><div class="attrgrid" id="attrs"></div></div>
 <div class="v14-hero">
 <div class="hero">
 <div class="card profile awakening-profile"><div class="profile-art"><div class="portal portal-one"></div><div class="portal portal-two"></div><div class="figure-aura"></div><div class="figure-silhouette"><i></i></div><div class="art-caption">AWAKEN YOUR<br>SECOND SELF</div></div><div class="profile-content"><div class="profile-row"><div class="avatar">✧</div><div style="flex:1;min-width:0"><div class="micro">CHARACTER PROFILE</div><h2 id="playerName">MẠC</h2><div class="tagline" id="rank">The Initiate · Hybrid Path</div><span class="badge" id="level">LEVEL 01</span><div class="xp-row"><span id="xpLabel">0 / 100 XP</span><span id="totalXp">0 TOTAL XP</span></div><div class="bar"><i id="levelBar"></i></div></div></div><div class="quote" id="quote">“Bản lĩnh không phải hình ảnh. Nó là năng lực được chứng minh qua hành động.”</div></div></div>
@@ -698,11 +845,11 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
  
  <div class="card panel" id="v12CoachSummary"><div class="panelhead"><b>🧭 Adaptive Coach</b><small>ĐIỀU CHỈNH NHỊP ĐỘ</small></div><div class="hint">Đang phân tích dữ liệu...</div></div>
 </div>
-<div class="stitle"><h3>🔥 Hôm nay</h3><span>STREAK · GỢI Ý · NHIỆM VỤ</span></div><div class="daily-control-grid" style="margin-bottom:10px"><div class="card panel" id="todayPanel"></div><div class="card panel" id="questPanel"></div>
+<div class="stitle"><h3>🔥 Hôm nay</h3><span>STREAK · GỢI Ý</span></div><div class="daily-control-grid" style="margin-bottom:10px"><div class="card panel" id="todayPanel"></div><div class="card panel" id="questPanel"></div>
 <div class="v10-card daily-mood-card" id="v10Mood"><div class="panelhead"><b>🧭 ENERGY & MOOD</b><small>DAILY CHECK-IN</small></div>
 <div class="v10-row"><div><label>ENERGY (1–10)</label><input id="v10Energy" type="number" min="1" max="10" value="7"></div><div><label>MOOD</label><select id="v10MoodPick"><option value="good">😊 Tốt</option><option value="calm">😌 Bình ổn</option><option value="neutral">😐 Bình thường</option><option value="low">😕 Thấp</option><option value="stressed">😣 Căng thẳng</option></select></div></div>
 <div class="v10-row"><div><label>STRESS (1–5)</label><select id="v10Stress"><option value="1">1 · Rất thấp</option><option value="2">2 · Thấp</option><option value="3" selected>3 · Vừa</option><option value="4">4 · Cao</option><option value="5">5 · Rất cao</option></select></div><div><label>SLEEP QUALITY (1–5)</label><select id="v10Sleep"><option value="1">1 · Rất kém</option><option value="2">2 · Kém</option><option value="3" selected>3 · Bình thường</option><option value="4">4 · Tốt</option><option value="5">5 · Rất tốt</option></select></div></div>
-<input id="v10MoodReason" maxlength="100" placeholder="Lý do / ghi chú (không bắt buộc)"><button class="btn primary" onclick="v10SaveMood()">Ghi nhận hôm nay</button><div id="v10MoodStats" class="v10-muted" aria-live="polite"></div></div></div><details class="card panel" style="margin-bottom:6px"><summary style="cursor:pointer;font-weight:700;font-size:11px">📈 Tăng trưởng & Câu chuyện (xem thêm)</summary><div class="twocol" style="margin-top:10px"><div class="card panel" id="growthPanel"></div><div class="card panel" id="chapterPanel"></div></div></details><div class="stitle"><h3>◈ Core attributes</h3><span>6 NĂNG LỰC NỀN TẢNG</span></div><div class="attrgrid" id="attrs"></div>
+<input id="v10MoodReason" maxlength="100" placeholder="Lý do / ghi chú (không bắt buộc)"><button class="btn primary" onclick="v10SaveMood()">Ghi nhận hôm nay</button><div id="v10MoodStats" class="v10-muted" aria-live="polite"></div></div></div><details class="card panel" style="margin-bottom:6px"><summary style="cursor:pointer;font-weight:700;font-size:11px">📈 Tăng trưởng & Câu chuyện (xem thêm)</summary><div class="twocol" style="margin-top:10px"><div class="card panel" id="growthPanel"></div><div class="card panel" id="chapterPanel"></div></div></details>
 <details class="card panel" style="margin-top:12px"><summary style="cursor:pointer;font-weight:700;font-size:11px">◷ Luyện tập gần đây (xem thêm)</summary><div style="margin-top:10px" id="recent"></div></details>
 <div class="stitle"><h3>✦ LEGACY SYSTEMS · ARCHIVED</h3><span>LONG-TERM DEVELOPMENT ENGINE</span></div>
 
@@ -771,16 +918,8 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
 </section>
 <section class="page" id="page-analytics">
 <div class="head"><div><div class="kicker">PROGRESS ANALYTICS</div>
-<h1>Phân tích tiến trình.</h1><p>Nhìn lại mức độ đều đặn, thời lượng và lĩnh vực đang được ưu tiên.</p></div></div>
-<div class="v12-subnav"><button onclick="go('calendar')">Lịch hoạt động <span>→</span></button><button onclick="go('review')">Weekly Review <span>→</span></button><button onclick="v11Refresh();go('home')">Intelligence <span>→</span></button></div>
-<div class="metrics" style="margin-bottom:12px"><div class="metric"><small>HOẠT ĐỘNG 7 NGÀY</small><strong id="anCount">0</strong><span>lần ghi nhận</span></div><div class="metric"><small>TỔNG THỜI LƯỢNG</small><strong id="anMinutes">0</strong><span>phút đã ghi</span></div><div class="metric"><small>NGÀY HOẠT ĐỘNG</small><strong id="anDays">0</strong><span>trên 7 ngày</span></div><div class="metric"><small>XP NHẬN ĐƯỢC</small><strong id="anXp">0</strong><span>Character XP</span></div></div>
-
-<div class="stitle"><h3>Development Overview</h3><span>30-DAY PERFORMANCE</span></div>
-<div class="v13-analytics-grid" id="v13AnalyticsOverview"></div>
-<div class="card panel v13-balance-panel"><div class="v13-section-head"><div><div class="kicker">BALANCE / TIME DISTRIBUTION</div><h2>Phân bổ phát triển</h2><p>Thời gian thực hành theo lĩnh vực trong 30 ngày gần nhất.</p></div></div><div id="v13DomainBalance"></div></div>
-<div class="twocol"><div class="card panel"><div class="panelhead"><b>Thời lượng 7 ngày gần nhất</b><small>PHÚT / NGÀY</small></div><div id="weeklyChart" class="bar-chart"></div></div><div class="card panel"><div class="panelhead"><b>Phân bổ hoạt động</b><small>THEO LĨNH VỰC</small></div><div id="activityMix" class="mix-wrap"></div></div></div>
-
-<div class="stitle"><h3>Chỉ số phát triển cá nhân</h3><span>ATTRIBUTE OVERVIEW</span></div><div class="card panel" id="analyticsAttrs"></div><div class="stitle"><h3>Radar năng lực</h3><span>BALANCE</span></div><div class="card panel" id="radarPanel"></div><div class="stitle"><h3>Hiệu chỉnh tự đánh giá</h3><span>CALIBRATION</span></div><div class="card panel" id="calibPanel"></div>
+<h1>Thống kê tiến trình.</h1><p>Số liệu theo tuần, tháng, năm kèm nhận xét tự động từ dữ liệu của bạn.</p></div></div>
+<div id="statsRoot"></div>
 </section>
 <section class="page" id="page-physical">
  <div class="head"><div><div class="kicker">CHARACTER TRAINING / 08</div><h1>Training Grounds.</h1><p>Ghi buổi tập gym hoặc rèn sức bền. Hoàn thành buổi tập theo kế hoạch nhận XP cố định; thời lượng chỉ được lưu để theo dõi.</p></div></div>
@@ -1289,7 +1428,7 @@ function renderGrowth(){
  const ch=chapters(),ci=Math.min(lv.l-1,ch.length-1),rev=(state.weeklyReviews||[]).slice().sort((a,b)=>b.weekStart.localeCompare(a.weekStart)).find(r=>r.identity),b=builds().find(x=>x.id===state.build),se=(state.seasons||{})[monthKey()];
  let bnext='';if(b){const n=buildNext(b);bnext=n?`<div class="rowitem"><div class="rowico">${esc(n.icon)}</div><div class="rowbody"><b>Kế tiếp trong hướng ${esc(b.name)}: ${esc(n.name)}</b><small>${(state.skillXp[n.id]||0)} XP</small></div><button class="btn" onclick="practiceSkill('${esc(n.id)}')">Luyện →</button></div>`:''}
  c.innerHTML=`<div class="panelhead"><b>📖 Chương ${ci+1}: ${esc(ch[ci][0])}</b><small>NARRATIVE · LV ${lv.l}</small></div><div class="hint" style="font-size:11px;line-height:1.7">${esc(ch[ci][1])}</div>${rev?`<div class="subhead">🪞 DANH TÍNH TUẦN</div><div class="hint">Tôi hành động như một người ${esc(rev.identity)}.</div>`:''}${se&&(se.theme||se.boss)?`<div class="subhead">🗓 SEASON THÁNG NÀY</div><div class="hint">${esc(se.theme||'')}${se.boss?' · Boss: '+esc(se.boss)+(se.bossDone?' ✓':''):''}</div>`:''}${bnext}<div class="mini-actions" style="margin-top:12px"><button class="btn" onclick="lowDay()">🌧 Hôm nay là ngày tệ</button><button class="btn" onclick="useRestDay()">😴 Ngày nghỉ (Rest Day)</button><button class="btn" onclick="go('roadmap')">🧭 Lộ trình</button></div>`;
- const fb=document.getElementById('freshBanner');if(fb){const d=new Date(today+'T12:00:00'),dow=(d.getDay()+6)%7,seen=state.freshSeen||[];let key='',msg='',btn='';if(d.getDate()<=2){key='m'+monthKey();msg='🌅 Tháng mới bắt đầu. Đây là thời điểm dễ đặt lại mục tiêu nhất: chọn chủ đề tháng và Boss cuối tháng.';btn="go('roadmap')"}else if(dow<=1){key='w'+ws;msg='🌅 Tuần mới bắt đầu. Hãy đặt trọng tâm và kế hoạch WOOP cho tuần này.';btn="go('review')"}fb.innerHTML=key&&!seen.includes(key)?`<div class="card panel" style="margin-bottom:12px;border-color:#4bdcff66"><div class="panelhead"><b>${msg}</b><div class="mini-actions"><button class="btn primary" onclick="${btn}">Bắt đầu</button><button class="btn ghost" onclick="dismissFresh('${key}')">Ẩn</button></div></div></div>`:''}
+ const fb=document.getElementById('freshBanner');if(fb){const d=new Date(today+'T12:00:00'),dow=(d.getDay()+6)%7,seen=state.freshSeen||[];let key='',msg='',btn='';if(d.getDate()<=2){key='m'+monthKey();msg='🌅 Tháng mới bắt đầu. Đây là thời điểm dễ đặt lại mục tiêu nhất: chọn chủ đề tháng và Boss cuối tháng.';btn="go('roadmap')"}else if(dow<=1){key='w'+ws;msg='🌅 Tuần mới bắt đầu. Hãy đặt trọng tâm và kế hoạch WOOP cho tuần này.';btn="go('goals')"}fb.innerHTML=key&&!seen.includes(key)?`<div class="card panel" style="margin-bottom:12px;border-color:#4bdcff66"><div class="panelhead"><b>${msg}</b><div class="mini-actions"><button class="btn primary" onclick="${btn}">Bắt đầu</button><button class="btn ghost" onclick="dismissFresh('${key}')">Ẩn</button></div></div></div>`:''}
 }
 function buildOrder(b){const pr=prereqs(),memo={};const depth=id=>{if(memo[id]!==undefined)return memo[id];memo[id]=0;const p=(pr[id]||[]);memo[id]=p.length?1+Math.max(...p.map(depth)):0;return memo[id]};return b.core.map(id=>skills.find(s=>s.id===id)).filter(Boolean).sort((x,y)=>depth(x.id)-depth(y.id))}
 function buildNext(b){const ord=buildOrder(b),th=skillThresholds()[1],pr=prereqs();const open=ord.filter(s=>(state.skillXp[s.id]||0)<th);return open.find(s=>(pr[s.id]||[]).every(id=>(state.skillXp[id]||0)>=100))||open[0]||null}
@@ -1354,10 +1493,10 @@ function exportWeekCard(){const cv=document.createElement('canvas');cv.width=108
 var _ft={t:null,end:0,start:0,len:25,remaining:25*60000,elapsed:0,running:false,completed:false};
 function ftFmt(ms){ms=Math.max(0,ms);const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 function ftPaint(){const clock=document.getElementById('focusClock');if(clock)clock.textContent=ftFmt(_ft.remaining);const start=document.getElementById('focusStart');if(start)start.textContent=_ft.running?'Đang chạy…':(_ft.elapsed>0?'Tiếp tục':'Bắt đầu');const pause=document.getElementById('focusStop');if(pause){pause.disabled=!_ft.running;pause.textContent='Tạm dừng'} }
-function ftTick(){_ft.remaining=Math.max(0,_ft.end-Date.now());_ft.elapsed=_ft.len*60000-_ft.remaining;ftPaint();if(_ft.remaining<=0){clearInterval(_ft.t);_ft.t=null;_ft.running=false;_ft.completed=true;ftPaint();systemTone(true);ftRecord(true);document.getElementById('focusInfo').textContent='Đã hoàn thành phiên tập trung.';document.title='LIFE RPG V15.1 — The Awakening World'}}
+function ftTick(){_ft.remaining=Math.max(0,_ft.end-Date.now());_ft.elapsed=_ft.len*60000-_ft.remaining;ftPaint();if(_ft.remaining<=0){clearInterval(_ft.t);_ft.t=null;_ft.running=false;_ft.completed=true;ftPaint();systemTone(true);ftRecord(true);document.getElementById('focusInfo').textContent='Đã hoàn thành phiên tập trung.';document.title='LIFE RPG V16 — Lean Awakening'}}
 function ftRecord(auto){const mins=Math.max(1,Math.min(300,Math.round(_ft.elapsed/60000)));if(_ft.elapsed>=15000){document.getElementById('minutes').value=mins;updateExercises();document.getElementById('focusInfo').textContent='Đã điền '+mins+' phút vào form luyện tập.';toast('⏱ Đã ghi '+mins+' phút vào form luyện tập')}else if(!auto){document.getElementById('focusInfo').textContent='Phiên quá ngắn để ghi vào form.'}}
-function ftPause(){if(!_ft.running)return;_ft.remaining=Math.max(0,_ft.end-Date.now());_ft.elapsed=_ft.len*60000-_ft.remaining;clearInterval(_ft.t);_ft.t=null;_ft.running=false;document.title='LIFE RPG V15.1 — The Awakening World';ftPaint();document.getElementById('focusInfo').textContent='Đã tạm dừng · còn '+ftFmt(_ft.remaining)+'. Bấm Tiếp tục để chạy tiếp.'}
-function ftReset(){clearInterval(_ft.t);_ft.t=null;_ft.running=false;_ft.completed=false;_ft.len=Number(document.getElementById('focusLen').value)||25;_ft.remaining=_ft.len*60000;_ft.elapsed=0;_ft.end=0;document.title='LIFE RPG V15.1 — The Awakening World';ftPaint();document.getElementById('focusInfo').textContent='Đồng hồ đã được đặt lại. Chưa có thời gian nào được ghi vào form.'}
+function ftPause(){if(!_ft.running)return;_ft.remaining=Math.max(0,_ft.end-Date.now());_ft.elapsed=_ft.len*60000-_ft.remaining;clearInterval(_ft.t);_ft.t=null;_ft.running=false;document.title='LIFE RPG V16 — Lean Awakening';ftPaint();document.getElementById('focusInfo').textContent='Đã tạm dừng · còn '+ftFmt(_ft.remaining)+'. Bấm Tiếp tục để chạy tiếp.'}
+function ftReset(){clearInterval(_ft.t);_ft.t=null;_ft.running=false;_ft.completed=false;_ft.len=Number(document.getElementById('focusLen').value)||25;_ft.remaining=_ft.len*60000;_ft.elapsed=0;_ft.end=0;document.title='LIFE RPG V16 — Lean Awakening';ftPaint();document.getElementById('focusInfo').textContent='Đồng hồ đã được đặt lại. Chưa có thời gian nào được ghi vào form.'}
 function ftFinish(){if(_ft.running){_ft.remaining=Math.max(0,_ft.end-Date.now());_ft.elapsed=_ft.len*60000-_ft.remaining;clearInterval(_ft.t);_ft.t=null;_ft.running=false}ftRecord(false);ftReset()}
 document.getElementById('focusLen').addEventListener('change',()=>{if(!_ft.running&&_ft.elapsed===0)ftReset()});
 document.getElementById('focusStart').onclick=()=>{if(_ft.running||_ft.completed)return;if(_ft.elapsed===0&&_ft.remaining<=0)ftReset();_ft.len=_ft.elapsed===0?Number(document.getElementById('focusLen').value):_ft.len;_ft.end=Date.now()+_ft.remaining;_ft.start=Date.now();_ft.running=true;document.getElementById('focusInfo').textContent='Đang tập trung... có thể tạm dừng bất cứ lúc nào.';ftPaint();_ft.t=setInterval(ftTick,250)};
@@ -1576,7 +1715,7 @@ function moodRiskV10(){let all=(V.moods||[]).filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.
 (function(){
  const mins=document.getElementById('minutes');if(mins){mins.addEventListener('input',()=>{try{updateExercises()}catch(e){}});mins.addEventListener('change',()=>{try{updateExercises()}catch(e){}})}
  const form=document.getElementById('practiceForm');if(form){['completion','quality','practiceDate'].forEach(id=>document.getElementById(id)?.addEventListener('change',()=>{try{updateExercises()}catch(e){}}))}
- document.title='LIFE RPG V15.1 — The Awakening World';
+ document.title='LIFE RPG V16 — Lean Awakening';
 })();
 </script>
 
@@ -1790,20 +1929,23 @@ function celebrate(type,title,sub,icon){
 
 <div id="v14Toast" role="status" aria-live="polite"></div>
 <div class="v14-sheet-bg" id="v14SheetBg"></div>
-<div class="v14-sheet" id="v14Sheet" role="dialog" aria-label="Thêm" aria-modal="true">
- <div class="v15-sheet-head"><b>KHÔNG GIAN HỆ THỐNG</b><button type="button" id="v15SheetClose" aria-label="Đóng">✕</button></div>
- <button data-go="analytics">▥ Tiến trình</button><button data-go="rewards">◇ Phần thưởng</button>
- <button data-go="calendar">▦ Lịch</button><button data-go="physical">♥ Thể chất</button>
- <button data-go="review">◷ Tổng kết</button><button data-go="roadmap">➤ Lộ trình</button>
- <button data-go="achievements">★ Thành tựu</button><button data-go="economy">⚙ Cài đặt &amp; sao lưu</button>
+<div class="v14-sheet" id="v14Sheet" role="dialog" aria-label="Profile và System" aria-modal="true">
+ <div class="v15-sheet-head"><b>PROFILE / SYSTEM ACCESS</b><button type="button" id="v15SheetClose" aria-label="Đóng">✕</button></div>
+ <div class="v16-sheet-profile"><span class="v16-sheet-mark">◉</span><div><b>PLAYER SYSTEM</b><small>Thiết lập, dữ liệu và đồng bộ</small></div></div>
+ <button data-go="economy">⚙ System Settings · Backup / Sync</button>
+ <button data-go="calendar">▦ Planner · Calendar</button>
+ <button data-go="physical">♥ Training · Physical</button>
+ 
+ <button data-go="achievements">★ Progress · Achievements</button>
+ <button data-go="roadmap">➤ Planner · Roadmap</button>
 </div>
 <button class="v15-quick-fab" id="v15QuickFab" type="button" aria-label="Ghi nhận luyện tập nhanh" title="Quick Log">＋</button>
-<nav class="v14-tabbar" aria-label="Điều hướng nhanh">
- <button class="v14-tab" data-tab="home"><i>◈</i>Trang chủ</button>
- <button class="v14-tab" data-tab="goals"><i>◎</i>Quest</button>
- <button class="v14-tab" data-tab="practice"><i>✧</i>Luyện tập</button>
- <button class="v14-tab" data-tab="atlas"><i>⌘</i>Kỹ năng</button>
- <button class="v14-tab" id="v14More" aria-expanded="false"><i>≡</i>Thêm</button>
+<nav class="v14-tabbar v16-tabbar" aria-label="LIFE RPG modules">
+ <button class="v14-tab active" data-module="home" data-page-target="home"><i>◈</i>Home</button>
+ <button class="v14-tab" data-module="planner" data-page-target="goals"><i>◎</i>Planner</button>
+ <button class="v14-tab" data-module="training" data-page-target="atlas"><i>✧</i>Training</button>
+ <button class="v14-tab" data-module="rewards" data-page-target="rewards"><i>◇</i>Rewards</button>
+ <button class="v14-tab" data-module="progress" data-page-target="analytics"><i>▥</i>Progress</button>
 </nav>
 <script>
 (function(){
@@ -1864,4 +2006,312 @@ function celebrate(type,title,sub,icon){
  // Keep the character profile visible on mobile; do not collapse the core player panel.
 })();
 </script>
+
+
+<script id="stats-module">
+(function(){
+ 'use strict';
+ let mode='week',offset=0;
+ const $=id=>document.getElementById(id);
+ const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ const parse=s=>new Date(s+'T12:00:00');
+ const add=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return fmt(d)};
+ const diff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+ const esc2=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const WD=['CN','T2','T3','T4','T5','T6','T7'],WDF=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+
+ function range(m,off){
+  const t=new Date();let s,e,label;
+  if(m==='week'){const d=new Date(t);d.setDate(d.getDate()-((d.getDay()+6)%7)+off*7);s=fmt(d);e=add(s,6);label=(off===0?'Tuần này':off===-1?'Tuần trước':'Tuần')+' · '+s.slice(5).split('-').reverse().join('/')+' – '+e.slice(5).split('-').reverse().join('/')}
+  else if(m==='month'){const d=new Date(t.getFullYear(),t.getMonth()+off,1);s=fmt(d);e=fmt(new Date(d.getFullYear(),d.getMonth()+1,0));label='Tháng '+(d.getMonth()+1)+'/'+d.getFullYear()}
+  else{const y=t.getFullYear()+off;s=y+'-01-01';e=y+'-12-31';label='Năm '+y}
+  return{s,e,label}
+ }
+ function records(){
+  const rows=[];
+  (state.logs||[]).filter(x=>x.kind==='practice').forEach(x=>{const sk=(typeof skills!=='undefined'?skills:[]).find(k=>k.id===x.skillId);rows.push({date:x.date,kind:'practice',min:Number(x.minutes)||0,xp:Number(x.xp)||0,skillXp:Number(x.skillXp)||0,name:x.skillName||x.name||'Kỹ năng',domain:sk?sk.domain:'other'})});
+  (state.workouts||[]).forEach(x=>rows.push({date:x.date,kind:'workout',min:Number(x.duration)||0,xp:Number(x.xp)||0,skillXp:0,name:x.name||'Vận động',domain:'physical'}));
+  return rows.filter(r=>r.date);
+ }
+ function summarize(rows,r,today){
+  const inR=rows.filter(x=>x.date>=r.s&&x.date<=r.e);
+  const total=diff(r.s,r.e)+1,lastDay=today<r.e?(today<r.s?r.s:today):r.e,elapsed=today<r.s?0:diff(r.s,lastDay)+1;
+  const days=new Set(inR.map(x=>x.date)),mins=inR.reduce((n,x)=>n+x.min,0),xp=inR.reduce((n,x)=>n+x.xp,0);
+  const perDay={};inR.forEach(x=>perDay[x.date]=(perDay[x.date]||0)+x.min);
+  const sorted=[...days].sort();let bestRun=0,run=0,prev=null,maxGap=0;
+  sorted.forEach(d=>{if(prev&&diff(prev,d)===1)run++;else run=1;if(prev){const g=diff(prev,d)-1;if(g>maxGap)maxGap=g}bestRun=Math.max(bestRun,run);prev=d});
+  const dom={};inR.forEach(x=>dom[x.domain]=(dom[x.domain]||0)+x.min);
+  const sk={};inR.filter(x=>x.kind==='practice').forEach(x=>{const o=sk[x.name]||(sk[x.name]={min:0,n:0,xp:0});o.min+=x.min;o.n++;o.xp+=x.skillXp});
+  const wd=[0,0,0,0,0,0,0],wdDays=[new Set(),new Set(),new Set(),new Set(),new Set(),new Set(),new Set()];
+  inR.forEach(x=>{const w=parse(x.date).getDay();wd[w]+=x.min;wdDays[w].add(x.date)});
+  const best=Object.entries(perDay).sort((a,b)=>b[1]-a[1])[0];
+  return{inR,total,elapsed,days:days.size,mins,xp,count:inR.length,perDay,bestRun,maxGap,dom,sk,wd,best,
+   practiceMin:inR.filter(x=>x.kind==='practice').reduce((n,x)=>n+x.min,0),workoutN:inR.filter(x=>x.kind==='workout').length,
+   avgSession:inR.length?mins/inR.length:0,xph:mins?xp/(mins/60):0,activeDays:sorted};
+ }
+ const pct=(a,b)=>b?Math.round((a-b)/b*100):null;
+ function delta(a,b,unit){const p=pct(a,b);if(p===null)return b===0&&a>0?'<span class="st-delta st-up">mới so với kỳ trước</span>':'<span class="st-delta st-flat">— chưa có kỳ trước</span>';
+  const c=p>0?'st-up':p<0?'st-down':'st-flat';return `<span class="st-delta ${c}">${p>0?'▲':p<0?'▼':'■'} ${Math.abs(p)}% so với kỳ trước</span>`}
+ const hh=m=>m>=60?(m/60).toFixed(1)+'h':Math.round(m)+'p';
+
+ function chartData(r,S){
+  if(mode==='year'){const arr=[];for(let m=0;m<12;m++){const k=r.s.slice(0,4)+'-'+String(m+1).padStart(2,'0');arr.push({l:'T'+(m+1),v:S.inR.filter(x=>x.date.startsWith(k)).reduce((n,x)=>n+x.min,0)})}return arr}
+  const arr=[];for(let i=0;i<S.total;i++){const d=add(r.s,i);arr.push({l:mode==='week'?WD[parse(d).getDay()]:(i%5===0||i===S.total-1?String(i+1):''),v:S.perDay[d]||0,future:d>fmt(new Date())})}return arr;
+ }
+ function barsHtml(arr){const mx=Math.max(30,...arr.map(a=>a.v));const showVal=arr.length<=12;
+  return '<div class="st-bars">'+arr.map(a=>`<div class="st-bar" title="${a.v} phút"><span>${showVal&&a.v?Math.round(a.v):''}</span><i class="${a.v?'':'zero'}" style="height:${a.v?Math.max(3,a.v/mx*100):2}%;${a.future?'opacity:.25':''}"></i><em>${a.l}</em></div>`).join('')+'</div>'}
+
+ function insights(S,P,r){
+  const out=[],unit=mode==='week'?'tuần':mode==='month'?'tháng':'năm',N=(t,h,b)=>out.push({t,h,b});
+  if(!S.count){N('bad','⚠ Chưa có dữ liệu','Không có hoạt động nào được ghi trong '+unit+' này. Chỉ cần 1 buổi ngắn để bắt đầu lại chuỗi.');return out}
+  // consistency
+  const rate=S.elapsed?S.days/S.elapsed:0,rp=Math.round(rate*100);
+  if(rate>=.8)N('good','🔥 Rất đều đặn',`Có hoạt động ${S.days}/${S.elapsed} ngày (${rp}%). Đây là mức duy trì thói quen tốt, đừng tăng khối lượng đột ngột kẻo kiệt sức.`);
+  else if(rate>=.5)N('info','📈 Khá đều',`Hoạt động ${S.days}/${S.elapsed} ngày (${rp}%). Chỉ cần thêm khoảng ${Math.max(1,Math.ceil(S.elapsed*.8)-S.days)} ngày nữa là chạm mức 80%.`);
+  else N('warn','📉 Còn thưa',`Chỉ ${S.days}/${S.elapsed} ngày có hoạt động (${rp}%). Nên ưu tiên đều ngày hơn là buổi dài: 15–20 phút mỗi ngày hiệu quả hơn dồn một buổi lớn.`);
+  // gap & streak
+  if(S.maxGap>=3)N('warn','⏸ Có quãng nghỉ dài',`Khoảng trống dài nhất là ${S.maxGap} ngày liên tiếp không hoạt động. Hãy đặt một hành động tối thiểu (≤5 phút) cho những ngày bận.`);
+  if(S.bestRun>=3)N('good','⛓ Chuỗi liên tục',`Chuỗi ngày hoạt động liên tiếp dài nhất trong kỳ: ${S.bestRun} ngày.`);
+  // trend
+  if(P&&P.mins>0){const p=pct(S.mins,P.mins);const partial=S.elapsed<S.total;
+   if(partial)N('info','⏱ Kỳ đang diễn ra',`Mới trôi qua ${S.elapsed}/${S.total} ngày nên so sánh với kỳ trước chưa đầy đủ (hiện ${p>0?'+':''}${p}% thời lượng).`);
+   else if(p>=15)N('good','🚀 Tăng tốc',`Thời lượng tăng ${p}% so với kỳ trước (${hh(P.mins)} → ${hh(S.mins)}).`);
+   else if(p<=-15)N('warn','🔻 Giảm nhịp',`Thời lượng giảm ${Math.abs(p)}% so với kỳ trước (${hh(P.mins)} → ${hh(S.mins)}). Xem lại lịch: thường là do 1–2 ngày bị bỏ lỡ chứ không phải mất động lực.`);
+   else N('info','↔ Ổn định',`Thời lượng gần như giữ nguyên so với kỳ trước (${p>0?'+':''}${p}%).`)}
+  // efficiency
+  if(P&&P.xph>0&&S.xph>0){const p=pct(S.xph,P.xph);if(p>=10)N('good','⚡ Hiệu suất cải thiện',`XP/giờ tăng ${p}% (${Math.round(P.xph)} → ${Math.round(S.xph)}). Bài tập đang khó và chất lượng hơn.`);else if(p<=-10)N('warn','⚡ Hiệu suất giảm',`XP/giờ giảm ${Math.abs(p)}%. Có thể bài tập quá dễ, hoàn thành chưa đủ hoặc buổi nhiều nhưng chưa tập trung.`)}
+  // session length
+  if(S.avgSession>0){if(S.avgSession<15)N('info','⏲ Buổi rất ngắn',`Trung bình ${Math.round(S.avgSession)} phút/buổi. Tốt để giữ thói quen, nhưng thử nâng lên 25–30 phút cho kỹ năng chính.`);else if(S.avgSession>75)N('warn','⏲ Buổi khá dài',`Trung bình ${Math.round(S.avgSession)} phút/buổi. Buổi quá dài dễ giảm tập trung; cân nhắc chia 2 phiên có nghỉ.`)}
+  // focus / balance
+  const doms=Object.entries(S.dom).sort((a,b)=>b[1]-a[1]),tot=doms.reduce((n,x)=>n+x[1],0)||1;
+  if(doms.length){const [id,v]=doms[0],nm=(domains.find(d=>d.id===id)||{name:'Khác'}).name,share=Math.round(v/tot*100);
+   if(doms.length===1)N('warn','🎯 Chỉ một lĩnh vực',`Toàn bộ thời gian dồn vào ${nm}. Nếu mục tiêu là phát triển toàn diện, nên thêm ít nhất một lĩnh vực khác.`);
+   else if(share>=65)N('warn','🎯 Lệch lĩnh vực',`${nm} chiếm ${share}% thời gian. Phù hợp nếu đang tập trung có chủ đích, nếu không hãy chia lại cho các lĩnh vực còn lại.`);
+   else N('good','⚖ Phân bổ cân bằng',`Thời gian trải trên ${doms.length} lĩnh vực, lớn nhất là ${nm} (${share}%).`)}
+  // physical
+  if(mode!=='week'||true){if(!S.workoutN)N('warn','🏋 Chưa vận động','Không có buổi tập thể chất nào trong kỳ. Thể chất ảnh hưởng trực tiếp đến năng lượng cho mọi kỹ năng khác.');else if(mode==='week'&&S.workoutN<2)N('info','🏋 Vận động ít',`Mới ${S.workoutN} buổi tập trong tuần. Mục tiêu hợp lý là 2–3 buổi/tuần.`)}
+  // weekday pattern
+  if(mode!=='week'&&S.days>=6){const idx=[1,2,3,4,5,6,0],vals=idx.map(i=>S.wd[i]),mx=Math.max(...vals),mn=Math.min(...vals),bi=idx[vals.indexOf(mx)],wi=idx[vals.indexOf(mn)];
+   if(mx>0&&mx>=2*Math.max(mn,1))N('info','📅 Nhịp theo thứ',`Bạn hoạt động mạnh nhất vào ${WDF[bi]} (${hh(S.wd[bi])}) và yếu nhất vào ${WDF[wi]} (${hh(S.wd[wi])}). Hãy đặt buổi quan trọng vào ngày mạnh, giữ buổi nhẹ cho ngày yếu.`)}
+  // best day
+  if(S.best&&S.count>=3&&mode!=='year')N('info','🏆 Ngày nổi bật',`Ngày tốt nhất là ${S.best[0].split('-').reverse().join('/')} với ${hh(S.best[1])}.`);
+  // year: best/worst month
+  if(mode==='year'){const ms=chartData(r,S).map((a,i)=>({i,v:a.v})),act=ms.filter(m=>m.v>0);if(act.length>=2){const b=[...act].sort((x,y)=>y.v-x.v)[0],w=[...act].sort((x,y)=>x.v-y.v)[0];N('info','📆 Tháng mạnh/yếu',`Tháng ${b.i+1} mạnh nhất (${hh(b.v)}), tháng ${w.i+1} yếu nhất trong số tháng có hoạt động (${hh(w.v)}).`)}
+   const half=Math.floor(ms.filter(m=>m.v>0||m.i<new Date().getMonth()+1).length/2);}
+  // top skill
+  const tsk=Object.entries(S.sk).sort((a,b)=>b[1].min-a[1].min)[0];
+  if(tsk&&Object.keys(S.sk).length>=2)N('info','📘 Kỹ năng đầu tư nhiều nhất',`${tsk[0]}: ${hh(tsk[1].min)} qua ${tsk[1].n} buổi.`);
+  return out;
+ }
+
+ function render(){
+  const root=$('statsRoot');if(!root)return;
+  const today=fmt(new Date()),rows=records(),r=range(mode,offset),pr=range(mode,offset-1);
+  const S=summarize(rows,r,today);
+  // for fair comparison, previous period also limited to the same elapsed length when current is partial
+  let P=summarize(rows,pr,today);
+  if(S.elapsed<S.total&&offset===0){const e2=add(pr.s,Math.max(0,S.elapsed-1));P=summarize(rows,{s:pr.s,e:e2},today);P.elapsed=P.total}
+  const tabs=[['week','Tuần'],['month','Tháng'],['year','Năm']].map(([k,n])=>`<button class="chip ${mode===k?'active':''}" data-m="${k}">${n}</button>`).join('');
+  const cards=[['BUỔI',S.count,delta(S.count,P.count)],['THỜI LƯỢNG',hh(S.mins),delta(S.mins,P.mins)],['NGÀY HOẠT ĐỘNG',S.days+'/'+S.elapsed,delta(S.days,P.days)],['XP',S.xp,delta(S.xp,P.xp)],['TB / BUỔI',Math.round(S.avgSession)+'p',''],['XP / GIỜ',Math.round(S.xph),delta(S.xph,P.xph)]];
+  const doms=Object.entries(S.dom).sort((a,b)=>b[1]-a[1]),tot=doms.reduce((n,x)=>n+x[1],0)||1;
+  const skl=Object.entries(S.sk).sort((a,b)=>b[1].min-a[1].min).slice(0,5);
+  const ins=insights(S,P,r);
+  root.innerHTML=`<div class="st-tabs">${tabs}</div>
+  <div class="st-nav"><button class="btn" data-n="-1">‹</button><b>${r.label}</b><button class="btn" data-n="1" ${offset>=0?'disabled style="opacity:.35"':''}>›</button></div>
+  <div class="v13-analytics-grid">${cards.map(c=>`<div class="v13-analytics-card"><small>${c[0]}</small><strong>${c[1]}</strong>${c[2]}</div>`).join('')}</div>
+  <div class="card panel" style="margin-bottom:12px"><div class="panelhead"><b>${mode==='year'?'Thời lượng theo tháng':'Thời lượng theo ngày'}</b><small>PHÚT</small></div>${S.count?barsHtml(chartData(r,S)):'<div class="st-empty">Chưa có dữ liệu trong kỳ này.</div>'}</div>
+  <div class="stitle"><h3>Nhận xét từ dữ liệu</h3><span>AUTO ANALYSIS</span></div>
+  <div class="card panel" style="margin-bottom:12px">${ins.map(n=>`<div class="st-note ${n.t}"><i>${n.h.split(' ')[0]}</i><div><b>${esc2(n.h.split(' ').slice(1).join(' '))}</b>${esc2(n.b)}</div></div>`).join('')}</div>
+  <div class="twocol"><div class="card panel"><div class="panelhead"><b>Phân bổ lĩnh vực</b><small>THEO THỜI GIAN</small></div>${doms.length?doms.map(([id,v])=>{const d=domains.find(x=>x.id===id)||{name:'Khác',color:'#8c98c1'};return `<div class="v13-balance-row"><span>${esc2(d.name)}</span><div class="v13-balance-track"><i style="width:${Math.round(v/tot*100)}%;background:${d.color}"></i></div><b>${Math.round(v/tot*100)}%</b></div>`}).join(''):'<div class="st-empty">Không có dữ liệu.</div>'}</div>
+  <div class="card panel"><div class="panelhead"><b>Top kỹ năng</b><small>THEO THỜI GIAN</small></div>${skl.length?skl.map(([n,o])=>`<div class="st-row"><div>${esc2(n)}<br><small>${o.n} buổi · +${o.xp} Skill XP</small></div><b>${hh(o.min)}</b></div>`).join(''):'<div class="st-empty">Chưa có buổi luyện kỹ năng.</div>'}</div></div>`;
+  root.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;offset=0;render()});
+  root.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const n=Number(b.dataset.n);if(offset+n>0)return;offset+=n;render()});
+ }
+ window.renderStatsPage=render;
+ // hook into existing render() and go()
+ try{const _r=window.render;if(typeof _r==='function'){window.render=function(){const x=_r.apply(this,arguments);try{if(document.getElementById('page-analytics')?.classList.contains('active'))render()}catch(e){}return x}}}catch(e){}
+ try{const _g=window.go;if(typeof _g==='function'){window.go=function(p){const x=_g.apply(this,arguments);if(p==='analytics'){try{render()}catch(e){console.error(e)}}return x}}}catch(e){}
+ try{render()}catch(e){console.error(e)}
+})();
+</script>
+<script id="v16-lean-architecture">
+(function(){
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const moduleMap={
+  home:{pages:['home'],default:'home'},
+  planner:{pages:['goals','calendar','roadmap'],default:'goals'},
+  training:{pages:['atlas','practice','physical'],default:'atlas'},
+  rewards:{pages:['rewards'],default:'rewards'},
+  progress:{pages:['analytics','review','achievements'],default:'analytics'},
+  system:{pages:['economy'],default:'economy'}
+ };
+ const pageModule={};Object.keys(moduleMap).forEach(k=>moduleMap[k].pages.forEach(p=>pageModule[p]=k));
+ const tabs={
+  planner:[['goals','Goals & Quests'],['calendar','Calendar'],['roadmap','Roadmap']],
+  training:[['atlas','Skills'],['practice','Practice'],['physical','Physical']],
+  progress:[['analytics','Overview'],['insights','Insights'],['achievements','Achievements']]
+ };
+ function addSubnav(page,module){
+  const root=$('page-'+page);if(!root||!tabs[module]||root.querySelector('.v16-subnav'))return;
+  const bar=document.createElement('nav');bar.className='v16-subnav';bar.setAttribute('aria-label',module+' navigation');
+  const label=document.createElement('span');label.className='v16-subnav-label';label.textContent=module.toUpperCase()+' / MODULE';bar.appendChild(label);
+  tabs[module].forEach(([target,title])=>{
+   const b=document.createElement('button');b.type='button';b.dataset.v16Target=target;b.textContent=title;
+   b.addEventListener('click',()=>navigateSub(module,target));bar.appendChild(b);
+  });
+  const first=root.firstElementChild;if(first)root.insertBefore(bar,first.nextSibling);else root.appendChild(bar);
+ }
+ function navigateSub(module,target){
+  if(target==='insights'){openInsights();return}
+  window.go(target);
+ }
+ function updateUi(page){
+  const module=pageModule[page]||'home';
+  document.querySelectorAll('.v16-desktop-nav .v16-module-link[data-page]').forEach(b=>b.classList.toggle('active',(pageModule[b.dataset.page]||b.dataset.page)===module));
+  document.querySelectorAll('.v14-tab[data-module]').forEach(b=>b.classList.toggle('active',b.dataset.module===module));
+  document.querySelectorAll('.v16-subnav').forEach(bar=>{
+   const current=bar.closest('.page')?.id?.replace('page-','');
+   bar.querySelectorAll('button[data-v16-target]').forEach(b=>{
+    const t=b.dataset.v16Target;
+    b.classList.toggle('active',t==='insights'?current==='analytics'&&window.__v16InsightsActive===true:t===page);
+   });
+  });
+  const more=$('v14More');if(more)more.setAttribute('aria-expanded','false');
+  document.body.classList.remove('v14-sheet-open');
+ }
+ function installNavigation(){
+  document.querySelectorAll('.v16-desktop-nav .v16-module-link[data-page]').forEach(b=>b.addEventListener('click',()=>window.go(b.dataset.page)));
+  document.querySelectorAll('.v14-tab[data-module]').forEach(b=>b.addEventListener('click',()=>window.go(b.dataset.pageTarget)));
+  document.querySelectorAll('#v14Sheet [data-go]').forEach(b=>b.addEventListener('click',()=>window.go(b.dataset.go)));
+  const more=$('v14More'),bg=$('v14SheetBg'),close=$('v15SheetClose');
+  const closeSheet=()=>{document.body.classList.remove('v14-sheet-open');if(more)more.setAttribute('aria-expanded','false')};
+  if(more)more.onclick=()=>{const open=!document.body.classList.contains('v14-sheet-open');document.body.classList.toggle('v14-sheet-open',open);more.setAttribute('aria-expanded',String(open))};
+  if(bg)bg.onclick=closeSheet;if(close)close.onclick=closeSheet;
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+ }
+
+ function collapseLifeWheel(){
+  const wheel=$('roadWheel');if(!wheel||wheel.closest('.v16-disclosure'))return;
+  const title=wheel.previousElementSibling;
+  const details=document.createElement('details');details.className='v16-disclosure';
+  const summary=document.createElement('summary');summary.textContent='LIFE WHEEL / QUARTERLY REVIEW';
+  const body=document.createElement('div');body.className='v16-disclosure-body';
+  if(title)title.remove();details.appendChild(summary);if(title)body.appendChild(title);body.appendChild(wheel);details.appendChild(body);
+  const page=$('page-roadmap');page.appendChild(details);
+ }
+ function setupSkillModes(){
+  const page=$('page-atlas'),tree=page?.querySelector('.v13-skilltree-panel');if(!page||!tree||page.querySelector('.v16-skill-toggle'))return;
+  const head=page.querySelector('.head'),bar=document.createElement('div');bar.className='v16-skill-toggle';
+  bar.innerHTML='<button type="button" data-mode="tree" class="active">✧ Skill Tree</button><button type="button" data-mode="list">☷ List View</button>';
+  if(head)head.after(bar);else page.prepend(bar);
+  const searchCard=$('skillSearch')?.closest('.card.panel');
+  const listNodes=[searchCard,$('filters'),$('skillGrid'),$('skillGrid')?.nextElementSibling].filter(Boolean);
+  const setMode=mode=>{
+   page.classList.toggle('v16-skill-tree-mode',mode==='tree');
+   page.classList.toggle('v16-skill-list-mode',mode==='list');
+   tree.style.display=mode==='tree'?'':'none';
+   listNodes.forEach(el=>el.style.display=mode==='list'?'':'none');
+   bar.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
+  };
+  bar.addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(b)setMode(b.dataset.mode)});
+  setMode('tree');
+  const workshop=page.querySelector(':scope > .card.panel:not(.v13-skilltree-panel)');
+  const workshopCard=Array.from(page.children).find(el=>el.classList?.contains('card')&&el.querySelector('#createSkillBtn'));
+  const investmentCard=Array.from(page.children).find(el=>el.classList?.contains('card')&&el.textContent.includes('Lifetime Practice Investment'));
+  if(workshopCard||investmentCard){
+   const details=document.createElement('details');details.className='v16-disclosure';
+   const summary=document.createElement('summary');summary.textContent='SKILL DETAIL / WORKSHOP & INVESTMENT';details.appendChild(summary);
+   const body=document.createElement('div');body.className='v16-disclosure-body';if(workshopCard)body.appendChild(workshopCard);if(investmentCard)body.appendChild(investmentCard);details.appendChild(body);bar.after(details);
+  }
+ }
+ function groupTransactions(){
+  const page=$('page-rewards'),loot=$('lootHistory'),redemption=$('redemptionHistory');if(!page||!loot||!redemption||page.querySelector('.v16-transactions'))return;
+  const inventory=$('rewardInventory'),oldGrid=loot.parentElement;
+  const details=document.createElement('details');details.className='v16-disclosure v16-transactions';
+  const summary=document.createElement('summary');summary.textContent='TRANSACTION HISTORY / LOOT & REDEMPTIONS';details.appendChild(summary);
+  const body=document.createElement('div');body.className='v16-disclosure-body v16-transaction-grid';
+  body.appendChild(loot);body.appendChild(redemption);details.appendChild(body);
+  const redemptionTitle=redemption.previousElementSibling;if(redemptionTitle?.classList.contains('stitle'))redemptionTitle.remove();
+  if(oldGrid?.classList.contains('twocol'))oldGrid.classList.remove('twocol');
+  page.appendChild(details);
+ }
+ function groupActivityHistory(){
+  const page=$('page-analytics'),practice=$('practiceHistory'),workouts=$('workoutHistory');if(!page||!practice||!workouts||page.querySelector('.v16-activity-history'))return;
+  const physicalTitle=workouts.previousElementSibling;
+  const details=document.createElement('details');details.className='v16-disclosure v16-activity-history';
+  const summary=document.createElement('summary');summary.textContent='ACTIVITY HISTORY / PRACTICE & PHYSICAL';details.appendChild(summary);
+  const body=document.createElement('div');body.className='v16-disclosure-body';
+  const pTitle=document.createElement('div');pTitle.className='v16-insights-title';pTitle.innerHTML='<b>SKILL PRACTICE HISTORY</b>';
+  const wTitle=document.createElement('div');wTitle.className='v16-insights-title';wTitle.innerHTML='<b>PHYSICAL TRAINING HISTORY</b>';
+  body.appendChild(pTitle);body.appendChild(practice);
+  if(physicalTitle?.classList.contains('stitle'))physicalTitle.remove();
+  body.appendChild(wTitle);body.appendChild(workouts);details.appendChild(body);page.appendChild(details);
+ }
+ function installJournal(){
+  const page=$('page-review');if(!page||$('v16JournalPanel'))return;
+  const panel=document.createElement('section');panel.id='v16JournalPanel';panel.className='card panel';
+  panel.innerHTML='<div class="panelhead"><b>◷ JOURNAL / FIELD NOTES</b><small>REVIEW & REFLECTION</small></div><div class="hint">Ghi lại quan sát, bài học và trải nghiệm đáng giữ. Nhật ký cũ được giữ nguyên.</div><div class="v16-journal-form"><input id="v16JournalTitle" maxlength="100" placeholder="Tiêu đề ghi chú (không bắt buộc)"><textarea id="v16JournalBody" rows="4" maxlength="4000" placeholder="Điều gì đã xảy ra? Mình học được gì? Lần sau sẽ làm khác điều gì?"></textarea><div class="formfoot"><input id="v16JournalDate" type="date"><button class="btn primary" id="v16JournalSave" type="button">Lưu ghi chú</button></div></div><div id="v16JournalEntries"></div>';
+  const activity=page.querySelector('.v16-activity-history');if(activity)activity.before(panel);else page.appendChild(panel);
+  const date=$('v16JournalDate');if(date)date.value=typeof dateNow==='function'?dateNow():new Date().toISOString().slice(0,10);
+  $('v16JournalSave').addEventListener('click',()=>{
+   const body=$('v16JournalBody').value.trim(),title=$('v16JournalTitle').value.trim(),day=$('v16JournalDate').value||new Date().toISOString().slice(0,10);
+   if(body.length<2){if(typeof toast==='function')toast('Ghi chú cần ít nhất 2 ký tự.');return}
+   state.journal=Array.isArray(state.journal)?state.journal:[];
+   state.journal.unshift({id:'journal-'+Date.now(),date:day,title,content:body,createdAt:new Date().toISOString()});
+   save();$('v16JournalTitle').value='';$('v16JournalBody').value='';renderJournal();
+   if(typeof toast==='function')toast('Đã lưu Journal.');
+  });
+  renderJournal();
+ }
+ function renderJournal(){
+  const root=$('v16JournalEntries');if(!root||typeof state==='undefined')return;
+  const rows=Array.isArray(state.journal)?state.journal:[];
+  if(!rows.length){root.innerHTML='<div class="empty">Chưa có ghi chú. Journal lưu quan sát và bài học, không cần viết dài.</div>';return}
+  root.innerHTML=rows.slice().sort((a,b)=>String((b&&b.date)||(b&&b.createdAt)||'').localeCompare(String((a&&a.date)||(a&&a.createdAt)||''))).map(raw=>{
+   const x=raw&&typeof raw==='object'?raw:{content:String(raw??'')};
+   const title=String(x.title||x.heading||x.name||'Field Note'),date=String(x.date||x.createdAt||'Ngày không rõ'),content=String(x.content||x.body||x.text||x.note||x.entry||JSON.stringify(x));
+   return '<article class="v16-journal-entry"><b>'+escapeText(title)+'</b><small>'+escapeText(date)+'</small><p>'+escapeText(content)+'</p></article>';
+  }).join('');
+ }
+ function escapeText(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+ function relocateInsights(){
+  const analytics=$('page-analytics');if(!analytics||$('v16InsightsPanel'))return;
+  const panel=document.createElement('div');panel.id='v16InsightsPanel';panel.className='v16-insights-panel';
+  panel.innerHTML='<div class="v16-insights-title"><b>INSIGHTS / INTELLIGENCE</b></div>';
+  const coach=$('v12CoachSummary'),intelligence=document.querySelector('#page-home .v12-intelligence');
+  if(coach)panel.appendChild(coach);
+  if(intelligence)panel.appendChild(intelligence);
+  const homeGrid=document.querySelector('#page-home .v12-home-grid');
+  if(homeGrid&&!homeGrid.querySelector('.card.panel'))homeGrid.remove();
+  if(panel.children.length>1)analytics.appendChild(panel);
+ }
+ function prioritizeCharacterHome(){
+  const page=$('page-home'),hero=page?.querySelector('.v14-hero'),command=$('v13CommandCenter');
+  if(page&&hero&&command)page.insertBefore(hero,command);
+ }
+ function cleanHomeDuplicates(){
+  const priority=$('v12DailyPriorities');if(priority){const card=priority.closest('.card.panel')||priority;card.remove()}
+ }
+ function openInsights(){
+  window.go('analytics');window.__v16InsightsActive=true;
+  setTimeout(()=>{const el=$('v16InsightsPanel');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('.v16-subnav button[data-v16-target="insights"]').forEach(b=>b.classList.add('active'))},80);
+ }
+ const oldGo=window.go;
+ if(typeof oldGo==='function'){
+  window.go=function(page){const result=oldGo.apply(this,arguments);window.__v16InsightsActive=false;updateUi(page);if(page==='review'){try{if(typeof renderPhysical==='function')renderPhysical()}catch(e){}}return result};
+ }
+ ['goals','calendar','roadmap'].forEach(p=>addSubnav(p,'planner'));
+ ['atlas','practice','physical'].forEach(p=>addSubnav(p,'training'));
+ ['analytics','achievements'].forEach(p=>addSubnav(p,'progress'));
+ prioritizeCharacterHome();cleanHomeDuplicates();relocateInsights();collapseLifeWheel();setupSkillModes();groupTransactions();groupActivityHistory();installNavigation();
+ const brand=document.querySelector('.brand small');if(brand)brand.textContent='V16 · LEAN AWAKENING';
+ const sigil=document.querySelector('.side-insignia b');if(sigil)sigil.textContent='FIVE CORE MODULES';
+ const sideSmall=document.querySelector('.side-insignia small');if(sideSmall)sideSmall.textContent='LEAN AWAKENING';
+ const profile=$('v16ProfileBtn');if(profile)profile.title='Profile · System Settings · Backup / Sync';
+ const econ=$('page-economy');if(econ&&!econ.querySelector('.v16-system-note')){const note=document.createElement('div');note.className='v16-insights-title v16-system-note';note.innerHTML='<b>SYSTEM / ADVANCED CONFIGURATION</b>';econ.insertBefore(note,econ.firstChild)}
+ const active=document.querySelector('.page.active')?.id?.replace('page-','')||'home';updateUi(active);
+})();
+</script>
+
 </body></html>
